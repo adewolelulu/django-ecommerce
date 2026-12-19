@@ -1,0 +1,24 @@
+{% if form.non_field_errors %}
+    <div class="auth-form-errors" role="alert">
+        {% for error in form.non_field_errors %}
+            <p>{{ error }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% for field in form %}
+    <div class="auth-field{% if field.errors %} auth-field-invalid{% endif %}">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}
+            <div class="auth-field-help">{{ field.help_text }}</div>
+        {% endif %}
+        {% if field.errors %}
+            <ul class="auth-field-errors">
+                {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endfor %}

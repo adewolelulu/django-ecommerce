@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Good Things Market | Everyday Essentials{% endblock %}
+{% block page_class %}catalog-page{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section class="store-intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+            <p class="eyebrow">THE COLLECTION</p>
+            <h1 id="page-title">Good things,<br><span>well chosen.</span></h1>
+            <p class="intro-description">Explore useful everyday essentials, selected to make life a little better.</p>
+        </div>
+        <div class="intro-visual">
+            <div class="intro-art" aria-hidden="true">
+                <span class="intro-art-ring"></span>
+                <span class="intro-art-orb"></span>
+                <span class="intro-art-card">
+                    <span class="intro-art-spark">✦</span>
+                    <span class="intro-art-card-title">EVERYDAY PICKS</span>
+                    <span class="intro-art-card-copy">Little upgrades, good days</span>
+                    <span class="intro-art-dots"><i></i><i></i><i></i></span>
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">MADE FOR EVERYDAY</p>
+                <h2 id="catalog-title">Explore the collection</h2>
+            </div>
+        </div>
+
+        <form class="filter-panel" method="get" action="{% url 'products_list' %}">
+            <label class="filter-search">
+                <span>Search products</span>
+                <input type="search" name="q" value="{{ search_query }}" placeholder="Name, description, or category">
+            </label>
+            <label>
+                <span>Category</span>
+                <select name="category">
+                    <option value="">All categories</option>
+                    {% for category in categories %}
+                        <option value="{{ category }}" {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                <span>Sort by</span>
+                <select name="sort">
+                    <option value="name" {% if sort == "name" %}selected{% endif %}>Name</option>
+                    <option value="price_low" {% if sort == "price_low" %}selected{% endif %}>Price: low to high</option>
+                    <option value="price_high" {% if sort == "price_high" %}selected{% endif %}>Price: high to low</option>
+                </select>
+            </label>
+            <label class="availability-filter">
+                <input type="checkbox" name="availability" value="in_stock" {% if in_stock_only %}checked{% endif %}>
+                In stock only
+            </label>
+            <button class="button button-small" type="submit">Apply</button>
+            {% if search_query or selected_category or in_stock_only or sort != "name" %}
+                <a class="text-link clear-filters" href="{% url 'products_list' %}">Clear</a>
+            {% endif %}
+        </form>
+
+        <div class="product-grid">
+            {% for product in products %}
+                {% url 'product_detail' product.pk as detail_url %}
+                <article class="product-card">
+                    <a class="product-visual" href="{% url 'product_detail' product.pk %}">
+                        {% if product.image %}
+                            <img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <span class="product-placeholder" aria-label="No image uploaded">
+                                <span>IMAGE COMING SOON</span>
+                            </span>
+                        {% endif %}
+                        <span class="stock-badge">
+                            {% if product.stock > 0 %}{{ product.stock }} available{% else %}Sold out{% endif %}
+                        </span>
+                        {% if user.is_staff and product.is_low_stock %}
+                            <span class="low-stock-badge">Low stock</span>
+                        {% endif %}
+                    </a>
+                    <div class="product-info">
+                        <p class="product-category">{{ product.category }}</p>
+                        <h3><a class="product-title" href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+                        <p class="product-description">{{ product.description }}</p>
+                        <div class="product-details">
+                            <span class="product-price">₦{{ product.price }}</span>
+                            <form method="post" action="{% url 'cart_add' product.pk %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button class="button button-small" type="submit" {% if not product.stock %}disabled{% endif %}>
+                                    Add to cart
+                                </button>
+                            </form>
+                        </div>
+                        {% if user.is_authenticated %}
+                            <form method="post" action="{% if product.is_saved %}{% url 'unsave_product' product.pk %}{% else %}{% url 'save_product' product.pk %}{% endif %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button class="save-button" type="submit">
+                                    {% if product.is_saved %}Remove from wishlist{% else %}Add to wishlist{% endif %}
+                                </button>
+                            </form>
+                        {% else %}
+                            <a class="save-button" href="{% url 'login' %}?next={{ detail_url|urlencode }}">Sign in to add to wishlist</a>
+                        {% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <p class="empty-state">No products match those filters. Try changing your search or category.</p>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+            <nav class="pagination" aria-label="Product pages">
+                {% if page_obj.has_previous %}
+                    <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </section>
+{% endblock %}

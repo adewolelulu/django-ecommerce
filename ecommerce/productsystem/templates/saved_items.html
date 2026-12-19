@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Wishlist | Good Things Market{% endblock %}
+
+{% block content %}
+    <section class="catalog saved-page">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR WISHLIST</p>
+                <h1>Wishlist</h1>
+            </div>
+            <span class="catalog-count">{{ saved_items|length }} items</span>
+        </div>
+        <div class="product-grid">
+            {% for saved_item in saved_items %}
+                <article class="product-card">
+                    <a class="product-visual" href="{% url 'product_detail' saved_item.product.pk %}">
+                        {% if saved_item.product.image %}
+                            <img class="product-image" src="{{ saved_item.product.image.url }}" alt="{{ saved_item.product.name }}">
+                        {% else %}
+                            <span class="product-placeholder" aria-label="No image uploaded">
+                                <span>IMAGE COMING SOON</span>
+                            </span>
+                        {% endif %}
+                    </a>
+                    <div class="product-info">
+                        <p class="product-category">{{ saved_item.product.category }}</p>
+                        <h2><a class="product-title" href="{% url 'product_detail' saved_item.product.pk %}">{{ saved_item.product.name }}</a></h2>
+                        <p class="product-description">{{ saved_item.product.description }}</p>
+                        <div class="product-details">
+                            <span class="product-price">₦{{ saved_item.product.price }}</span>
+                            <a class="button button-small" href="{% url 'product_detail' saved_item.product.pk %}">View product</a>
+                        </div>
+                        <form method="post" action="{% url 'unsave_product' saved_item.product.pk %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{% url 'saved_items' %}">
+                            <button class="save-button" type="submit">Remove from wishlist</button>
+                        </form>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="empty-state">Your wishlist is empty.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

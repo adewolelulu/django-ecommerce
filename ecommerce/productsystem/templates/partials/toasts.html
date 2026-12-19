@@ -1,0 +1,17 @@
+{% if messages %}
+    <div class="toast-region" aria-label="Notifications">
+        {% for message in messages %}
+            <div
+                class="toast toast--{{ message.tags|default:'info' }}"
+                role="{% if 'error' in message.tags %}alert{% else %}status{% endif %}"
+                data-toast
+            >
+                <span class="toast-mark" aria-hidden="true">
+                    {% if 'success' in message.tags %}✓{% elif 'error' in message.tags %}!{% elif 'warning' in message.tags %}⚠{% else %}i{% endif %}
+                </span>
+                <p class="toast-message">{{ message }}</p>
+                <button class="toast-dismiss" type="button" data-toast-dismiss aria-label="Dismiss notification">×</button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

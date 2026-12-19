@@ -1,0 +1,29 @@
+{% extends "registration/auth_base.html" %}
+
+{% block title %}Create account | Good Things Market{% endblock %}
+
+{% block auth_content %}
+    <div class="auth-card-heading">
+        <span class="auth-card-icon auth-card-icon-signup" aria-hidden="true">+</span>
+        <p class="auth-kicker">JOIN THE STORE</p>
+        <h1 id="auth-heading">Create your account</h1>
+        <p>Save favorites and keep your shopping in one place.</p>
+    </div>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% include "registration/_auth_fields.html" %}
+        <button class="auth-submit" type="submit">
+            <span>Create account</span>
+            <span class="auth-submit-arrow" aria-hidden="true">→</span>
+        </button>
+    </form>
+
+    <p class="auth-policy-note">
+        Customer accounts can shop and use the cart. Only the administrator can create staff accounts.
+    </p>
+    <p class="auth-switch">
+        Already registered?
+        <a href="{% url 'login' %}">Log in</a>
+    </p>
+{% endblock %}

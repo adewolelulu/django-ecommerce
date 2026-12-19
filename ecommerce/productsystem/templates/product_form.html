@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Good Things Market{% endblock %}
+
+{% block content %}
+    <section class="form-page">
+        <p class="breadcrumb"><a href="{% url 'products_list' %}">Shop</a><span>/</span>{{ page_title }}</p>
+        <div class="form-panel">
+            <p class="eyebrow">PRODUCT MANAGEMENT</p>
+            <h1>{{ page_title }}</h1>
+            <form method="post" enctype="multipart/form-data" class="product-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="form-actions">
+                    <button class="button" type="submit">Save product</button>
+                    <a class="text-link" href="{% if product %}{% url 'product_detail' product.pk %}{% else %}{% url 'products_list' %}{% endif %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+    <section class="auth-page" aria-label="Account access">
+        <aside class="auth-showcase" aria-label="Good Things Market">
+            <div class="auth-showcase-top">
+                <a class="auth-showcase-brand" href="{% url 'products_list' %}">
+                    <svg class="auth-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+                        <path d="M10 15h20l-1.6 18H11.6L10 15Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></path>
+                        <path d="M15 15v-3a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+                        <path d="m20 19 1.2 3.1 3.1 1.2-3.1 1.2L20 28l-1.2-3.5-3.1-1.2 3.1-1.2L20 19Z" fill="#ffe083"></path>
+                    </svg>
+                    <span>GOOD THINGS MARKET</span>
+                </a>
+                <span class="auth-spark" aria-hidden="true">✦</span>
+            </div>
+
+            <div class="auth-floating-card" aria-hidden="true">
+                <span class="auth-floating-icon">✦</span>
+                <span class="auth-floating-title">A little color</span>
+                <span class="auth-floating-copy">for your everyday</span>
+                <span class="auth-color-dots">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+            </div>
+
+            <div class="auth-showcase-copy">
+                <p class="auth-showcase-kicker">GOOD THINGS, RIGHT THIS WAY</p>
+                <h2>Make space for your next favorite.</h2>
+                <p>Find useful picks for your desk, your downtime, and all the moments in between.</p>
+                <div class="auth-category-pills" aria-label="Shop categories">
+                    <span>Workspace</span>
+                    <span>Audio</span>
+                    <span>Everyday tech</span>
+                </div>
+            </div>
+
+            <div class="auth-showcase-footer">
+                <span>YOUR EVERYDAY, BRIGHTENED</span>
+                <span class="auth-footer-orbit" aria-hidden="true"></span>
+            </div>
+        </aside>
+
+        <section class="auth-card" aria-labelledby="auth-heading">
+            {% block auth_content %}{% endblock %}
+        </section>
+    </section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "registration/auth_base.html" %}
+
+{% block title %}Log in | Good Things Market{% endblock %}
+
+{% block auth_content %}
+    <div class="auth-card-heading">
+        <span class="auth-card-icon auth-card-icon-login" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+                <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M18 12H7"></path>
+            </svg>
+        </span>
+        <p class="auth-kicker">ACCOUNT ACCESS</p>
+        <h1 id="auth-heading">Welcome back</h1>
+        <p>Sign in to pick up where you left off.</p>
+    </div>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% include "registration/_auth_fields.html" %}
+        <button class="auth-submit" type="submit">
+            <span>Log in</span>
+            <span class="auth-submit-arrow" aria-hidden="true">→</span>
+        </button>
+    </form>
+
+    <p class="auth-switch">
+        New to Good Things Market?
+        <a href="{% url 'signup' %}">Create an account</a>
+    </p>
+{% endblock %}

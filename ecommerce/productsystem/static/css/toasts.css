@@ -1,0 +1,140 @@
+.toast-region {
+    position: fixed;
+    z-index: 1000;
+    top: 18px;
+    right: 18px;
+    display: grid;
+    width: min(390px, calc(100vw - 36px));
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 11px;
+    min-height: 70px;
+    padding: 12px 13px;
+    border: 1px solid #e9e5ee;
+    border-left: 4px solid #7650c7;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 42px rgb(39 28 59 / 18%);
+    color: #2b2736;
+    pointer-events: auto;
+    animation: toast-enter 220ms ease-out both;
+}
+
+.toast--success {
+    border-left-color: #159777;
+}
+
+.toast--error {
+    border-left-color: #d74965;
+}
+
+.toast--warning {
+    border-left-color: #dc9a24;
+}
+
+.toast--info {
+    border-left-color: #7650c7;
+}
+
+.toast-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 12px;
+    background: #f0eafd;
+    color: #6841b1;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.toast--success .toast-mark {
+    background: #e4f7ef;
+    color: #117b61;
+}
+
+.toast--error .toast-mark {
+    background: #fff0f2;
+    color: #bf3653;
+}
+
+.toast--warning .toast-mark {
+    background: #fff5df;
+    color: #a76e0d;
+}
+
+.toast-message {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.toast-dismiss {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #777184;
+    cursor: pointer;
+    font: inherit;
+    font-size: 21px;
+    line-height: 1;
+}
+
+.toast-dismiss:hover {
+    background: #f2eff6;
+    color: #3a3447;
+}
+
+.toast-dismiss:focus-visible {
+    outline: 2px solid #7650c7;
+    outline-offset: 2px;
+}
+
+.toast--leaving {
+    animation: toast-leave 180ms ease-in forwards;
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toast-leave {
+    to {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+}
+
+@media (max-width: 560px) {
+    .toast-region {
+        top: 10px;
+        right: 10px;
+        width: calc(100vw - 20px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast,
+    .toast--leaving {
+        animation: none;
+    }
+}

@@ -1,0 +1,109 @@
+html[data-theme="light"],
+html:not([data-theme="dark"]) {
+    --primary: #2e6b57;
+    --secondary: #173d35;
+    --accent: #f0c66e;
+    --primary-fg: #fff;
+    --body-fg: #24352f;
+    --body-bg: #f6f7f2;
+    --body-quiet-color: #66776f;
+    --body-medium-color: #40544b;
+    --body-loud-color: #172a23;
+    --header-color: #f8f6ee;
+    --header-branding-color: #f0c66e;
+    --header-bg: #173d35;
+    --header-link-color: #fff;
+    --breadcrumbs-fg: #dce8df;
+    --breadcrumbs-link-fg: #fff;
+    --breadcrumbs-bg: #245548;
+    --link-fg: #28644f;
+    --link-hover-color: #173d35;
+    --link-selected-fg: #173d35;
+    --hairline-color: #dfe5dc;
+    --border-color: #d4ddd4;
+    --darkened-bg: #eef1eb;
+    --selected-bg: #e4eee6;
+    --selected-row: #f8f1d8;
+    --button-bg: #28644f;
+    --button-hover-bg: #173d35;
+    --default-button-bg: #28644f;
+    --default-button-hover-bg: #173d35;
+    --object-tools-bg: #536e61;
+    --object-tools-hover-bg: #354e43;
+}
+
+body {
+    background: var(--body-bg);
+}
+
+#header {
+    box-shadow: 0 3px 14px rgb(23 61 53 / 14%);
+}
+
+#branding h1 {
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+#content {
+    padding-top: 28px;
+}
+
+#content h1 {
+    color: var(--body-loud-color);
+    font-size: 1.8rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+.dashboard #content-main .module,
+.dashboard #content-related .module,
+#changelist,
+.module.aligned {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--body-bg);
+    box-shadow: 0 5px 20px rgb(23 61 53 / 5%);
+}
+
+.dashboard #content-main .module h2,
+.dashboard #content-related .module h2 {
+    padding: 14px 16px;
+    background: var(--darkened-bg);
+    color: var(--body-loud-color);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.dashboard #content-main .module table th,
+.dashboard #content-main .module table td {
+    padding: 12px 16px;
+}
+
+.dashboard #content-related {
+    margin-top: 0;
+}
+
+.object-tools a,
+.object-tools a:link,
+.object-tools a:visited {
+    border-radius: 7px;
+}
+
+input,
+select,
+textarea,
+.vTextField {
+    border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+    #content {
+        padding: 20px 16px;
+    }
+
+    .dashboard #content-related {
+        margin-top: 20px;
+    }
+}
